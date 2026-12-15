@@ -1,10 +1,13 @@
-img{
-    width: 200px;
+body {
+  padding: 2rem;
 }
-body{
-    text-align: center;
-    font-family: 'Arial';
-    background: azure;
-    color: cadetblue;
+h1{
+    font-family: "Fraunces", Georgia, serif;
+    font-weight: 400;
+}
+
+h2{
+    font-weight: 400;
+    font-size: 20px;
 
 }
