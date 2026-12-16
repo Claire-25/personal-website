@@ -1,13 +1,49 @@
+html { scroll-behavior: smooth; }
+
+:root {
+  --ink: #3a1420;   
+}
+
 body {
+  margin: 0 auto;
+  max-width: 1000px;
   padding: 2rem;
+  font-family: "Fraunces", Georgia, serif;
+  color: var(--ink);
 }
-h1{
-    font-family: "Fraunces", Georgia, serif;
-    font-weight: 400;
+a {
+  color: var(--ink);
+  text-decoration: none;
 }
 
-h2{
-    font-weight: 400;
-    font-size: 20px;
+a:hover {
+  text-decoration: underline;
+}
 
+nav {
+  display: flex;
+  justify-content: flex-end;   /* right-aligns the nav */
+  gap: 1.5rem;
+}
+nav a::before { content: "[ "; }
+nav a::after  { content: " ]"; }
+
+h1 {
+  font-weight: 400;
+  font-style: italic;
+  font-size: 2.5rem;
+}
+
+.hero {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+}
+.hero img { max-width: 300px; }
+.intro { font-size: 1rem; }
+
+footer {
+  margin-top: 4rem;
+  display: flex;
+  gap: 1.5rem;
 }
