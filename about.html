@@ -11,57 +11,73 @@
   </head>
   <body class="about">
     <nav>
-      <a href="index.html">projects</a>
-      <a href="sketchbook.html">sketchbook</a>
-      <a href="about.html">about me</a>
-      <a href="resume.pdf">resume</a>
-      <a href="#contact">contact</a>
-    </nav>
+  <a href="index.html" class="home">claire li</a>
+  <div class="links">
+    <a href="index.html#projects">projects</a>
+    <a href="sketchbook.html">sketchbook</a>
+    <a href="about.html">about me</a>
+    <a href="resume.pdf">resume</a>
+    <a href="index.html#contact">contact</a>
+  </div>
+</nav>
 
     <main>
-      <h1>claire li</h1>
-      <p class="intro">
-        I'm a sophomore at USC from <strong>St. Louis, Missouri</strong>. I like building hardware you can play with and getting more people creating. 
-      </p>
+  <h1>about me</h1>
+  <p class="intro">
+    I'm a sophomore at USC from <strong>St. Louis, Missouri</strong>. I like building hardware you can play with and getting more people creating.
+  </p>
 
-      <section>
-        <h2>on campus</h2>
-		<div class="involvements">
+  <!-- maybe joyce ivy foundation and also past internship work with made makerspace -->
 
-        <h3>now</h3>
-        <ul>
-          <li>Scope <span> Curriculum Member </span></li>
-          <li>Open Alpha <span> Game Artist </span></li>
-          <li>AthenaHacks <span> Logistics Coordinator </span></li>
-		  <li>TAC 116 <span> Learning Assistant </span></li>
-        </ul>
-		<div>
-        <h3>before</h3>
-        <ul>
-          <li>Creative Labs <span>Tech Intern</span></li>
-		  <li>McCarthy Cup Board <span>Outreach Coordinator</span></li>
-		  <li>techie <span>Project Analyst</span></li>
-        </ul>
-	</div>
-      
+  <section class="involvements">
+    <div class="col">
+      <h2>now</h2>
+      <ul class="rows">
+		<!-- maybe add docker and kubernetes to the scope section -->
+        <li><span class="org">Scope</span><span class="role">Curriculum Member</span></li>
+        <li><span class="org">Open Alpha</span><span class="role">Game Artist</span></li>
+        <li><span class="org">AthenaHacks</span><span class="role">Logistics Coordinator</span></li>
+        <li><span class="org">TAC 116</span><span class="role">Learning Assistant</span></li>
+		<li><span class="org">The Joyce Ivy Foundation</span><span class="role">Fellow</span></li>
+      </ul>
+    </div>
 
-	<div>
-        <h2>+</h2>
-        <ul>
-          <li>plane watching</li>
-          <li>kung fu</li>
-          <li>experimental baking</li>
-          <li>designing t-shirts</li>
-        </ul>
-	</div>
-	</div>
-    </section>
-    </main>
+    <div class="col">
+      <h2>before</h2>
+      <ul class="rows">
+        <li><span class="org">Creative Labs</span><span class="role">Tech Intern</span></li>
+        <li><span class="org">McCarthy Cup Board</span><span class="role">Outreach Coordinator</span></li>
+        <li><span class="org">techie</span><span class="role">Project Analyst</span></li>
+		<li><span class="org">MADE Makerspace</span><span class="role">Summer Intern</span></li>
+		<li><span class="org">AierTeam</span><span class="role">Business Operations & AI Research Intern</span></li>
 
-    <footer id="contact">
-      <a href="mailto:cbli@usc.edu">email</a>
-      <a href="https://github.com/Claire-25">github</a>
-      <a href="https://www.linkedin.com/in/claire-li-a2971b379">linkedin</a>
-    </footer>
+
+      </ul>
+    </div>
+  </section>
+
+  <section class="hobbies">
+    <h2 class="plus" aria-label="hobbies">+</h2>
+    <ul>
+      <li>plane watching</li>
+      <li class="has-pop" tabindex="0">kung fu
+  <div class="scatter pair">
+    <img src="images/kungfu/catstance.png" alt="Me in cat stance" />
+    <img src="images/kungfu/straightsword.png" alt="Me performing straight sword" />
+  </div>
+</li>
+     <li class="has-pop" tabindex="0">baking
+  <div class="scatter">
+    <img src="images/baking/pretzel.png" alt="Heart-shaped pretzels" />
+    <img src="images/baking/tart.png" alt="Orange tart" />
+    <img src="images/baking/brownie.png" alt="Brownie with whipped cream" />
+    <img src="images/baking/pie.png" alt="Pie fresh out of the oven" />
+  </div>
+</li>
+      <li>designing t-shirts</li>
+    </ul>
+  </section>
+</main>
+
   </body>
 </html>

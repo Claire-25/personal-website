@@ -35,12 +35,23 @@ a, button {
 /* nav + footer for every page */
 nav {
   display: flex;
-  justify-content: flex-end;   /* right-aligns the nav */
+  justify-content: space-between;   /* home on the left, links on the right */
+  align-items: baseline;
   gap: 1.5rem;
 }
-nav a::before { content: "[ "; }
-nav a::after  { content: " ]"; }
+nav .links {
+  display: flex;
+  gap: 1.5rem;
+  flex-wrap: wrap;
+}
+nav .links a::before { content: "[ "; }
+nav .links a::after  { content: " ]"; }
 
+nav .home {
+  font-style: italic;
+  font-size: 1.2rem;
+}
+nav .home img { display: block; }
 .hero {
   display: flex;
   align-items: center;
@@ -68,16 +79,29 @@ nav a::after  { content: " ]"; }
   padding: 0;
   margin: 0 0 1.5rem;
 }
-.about section li {
-  font-size: 1.35rem; 
-  line-height: 1.3;
-  margin-bottom: 0.9rem;
+.rows {
+  list-style: none;
+  padding: 0;
+  margin: 0;
 }
-.about section li span {
-  display: block;
-  font-size: 0.95rem;
+.rows li {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1rem;
+  padding: 1.1rem 0;
+  border-bottom: 1px solid #e6dcde;
+}
+.rows .org {
+  font-size: 1.5rem;
   font-style: italic;
-  color: var(--muted);
+  color: var(--ink);      /* dark wine: the important part */
+}
+.rows .role {
+  font-size: 0.95rem;
+  font-style: normal;
+  color: var(--muted);    /* soft grey: secondary */
+  text-align: right;
 }
 .involvements {
   display: grid;
@@ -91,4 +115,168 @@ nav a::after  { content: " ]"; }
   margin: 0 0 1rem;
 }
 
+.hobbies {
+  display: grid;
+  grid-template-columns: auto 1fr;   /* plus on the left, list fills the rest */
+  align-items: start;
+  gap: 2rem;
+  margin-top: 4rem;
+  padding: 2rem 0;
+  border-top: 1px solid #e6dcde;
+  border-bottom: 1px solid #e6dcde;
+  margin-bottom: 3rem
+}
 
+.hobbies .plus {
+  margin: 0;
+  font-size: 4rem;
+  font-weight: 400;
+  line-height: 0.8;                   /* lines the top of the plus up with the first hobby */
+}
+
+.hobbies ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  text-align: right;
+  font-style: italic;
+  font-size: 1.2rem;
+  line-height: 2;
+}.hobbies li {
+  position: relative;
+  width: fit-content;
+  margin-left: auto;
+  outline: none;
+}
+
+/* underline the word on hover */
+.hobbies li.has-pop:hover,
+.hobbies li.has-pop:focus {
+  text-decoration: underline;
+  text-underline-offset: 6px;
+}
+
+.hobbies li.has-pop {
+  z-index: 20;                 /* keeps the word above the blur */
+}
+
+/* light blur over the whole page */
+.hobbies li.has-pop::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background: transparent;
+  backdrop-filter: blur(2px);
+  -webkit-backdrop-filter: blur(2px);   /* needed for Safari */
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .25s;
+  z-index: -1;
+}
+/* the scattered photos, spread around the middle of the screen */
+.scatter {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.scatter img {
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  width: min(24vw, 280px);
+  aspect-ratio: 1;
+  object-fit: cover;
+  background: #fff;
+  padding: 10px 10px 34px;          /* white polaroid frame, thicker at the bottom */
+  box-sizing: content-box;
+  box-shadow: 0 2px 4px rgba(58, 20, 32, .12),
+              0 14px 28px rgba(58, 20, 32, .2);
+  opacity: 0;
+  transform: translate(-50%, -50%) rotate(var(--r)) scale(0.9);
+  transition: opacity .3s, transform .3s;
+  transition-delay: var(--d);
+}
+
+/* where each photo lands: position, tilt, and a small delay so they drop in one by one */
+.scatter img:nth-child(1) { --x: 40%; --y: 36%; --r: -8deg; --d: 0s; }
+.scatter img:nth-child(2) { --x: 60%; --y: 34%; --r:  6deg; --d: .06s; }
+.scatter img:nth-child(3) { --x: 20%; --y: 32%; --r:  5deg; --d: .12s; }
+.scatter img:nth-child(4) { --x: 81%; --y: 31%; --r: -4deg; --d: .18s; }
+
+.hobbies li.has-pop:hover .scatter img,
+.hobbies li.has-pop:focus .scatter img {
+  opacity: 1;
+  transform: translate(-50%, -50%) rotate(var(--r)) scale(1);
+}
+
+/* bigger photos on phones */
+@media (max-width: 700px) {
+  .scatter img { width: 40vw; }
+}
+/* home page: projects */
+.projects { margin-top: 6rem; }
+.projects h2 {
+  font-weight: 400;
+  font-style: italic;
+  font-size: 2.25rem;
+  margin: 0 0 2rem;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3rem 2.5rem;
+}
+
+.card { display: block; }
+.card:hover { text-decoration: none; }
+
+.card img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  display: block;
+  background: #f6f0f1;          /* shows as a soft block until you have the image */
+  transition: transform .25s;
+}
+.card:hover img { transform: translateY(-4px); }
+
+.card h3 {
+  font-weight: 400;
+  font-style: italic;
+  font-size: 1.75rem;
+  margin: 1rem 0 0.25rem;
+}
+.card p {
+  margin: 0 0 0.4rem;
+  color: var(--muted);
+}
+.card .tags {
+  font-size: 0.9rem;
+  color: var(--ink);
+}
+footer {
+  min-height: 100vh;              /* the section is one full screen tall */
+  display: flex;
+  flex-direction: column;
+  justify-content: center;        /* puts the content in the middle of it */
+  box-sizing: border-box;
+  padding: 2rem 0;
+}
+footer h2 {
+  font-weight: 400;
+  font-style: italic;
+  font-size: 2.25rem;
+  margin: 0 0 1rem;
+}
+footer p {
+  color: var(--muted);
+  margin: 0 0 1.25rem;
+}
+footer .footer-links {
+  display: flex;
+  gap: 0.75rem;
+}
+footer span { color: var(--muted); }

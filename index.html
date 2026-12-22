@@ -11,11 +11,14 @@
   </head>
   <body>
     <nav>
-      <a href="index.html">projects</a>
+      <a href="index.html" class="home">claire li</a>
+      <div class="links">
+      <a href="index.html#projects">projects</a>
       <a href="sketchbook.html">sketchbook</a>
       <a href="about.html">about me</a>
       <a href="resume.pdf">resume</a>
       <a href="#contact">contact</a>
+      </div>
     </nav>
 
     <header class="hero">
@@ -30,10 +33,53 @@
       <img src="images/claire-drawing.png" alt="Self-drawn illustration of Claire" />
     </header>
 
-    <footer id="contact">
-      <a href="mailto:cbli@usc.edu">email</a>
-      <a href="https://github.com/Claire-25">github</a>
-      <a href="https://www.linkedin.com/in/claire-li-a2971b379">linkedin</a>
-    </footer>
+    
+    <section id="projects" class="projects">
+  <h2>projects</h2>
+
+  <!-- maybe talk about hackathon projects -->
+
+  <div class="cards">
+    <a class="card" href="projects/control-tower.html">
+      <img src="images/plane-projector.png" alt="Plane tracker projecting flights on a wall" />
+      <h3>plane projector</h3>
+      <p>Projects nearby planes onto the ceiling in real time</p>
+      <p class="tags">ESP32 · Raspberry Pi · in progress</p>
+    </a>
+
+    <a class="card" href="projects/budgie-battle-royale.html">
+      <img src="images/budgie.png" alt="Gesture wand game on a laptop" />
+      <h3>budgie battle royale</h3>
+      <p>A gesture wand game that classifies glyphs</p>
+      <p class="tags">IoT · ESP32 · EE-250 final</p>
+    </a>
+
+    <a class="card" href="projects/riley.html">
+      <img src="images/riley.png" alt="Diagram of the Riley phone agent" />
+      <h3>riley</h3>
+      <p>An AI receptionist that books, confirms and cancels appointments by phone.</p>
+      <p class="tags">voice AI · Railway · internship</p>
+    </a>
+<!-- 
+    <a class="card" href="projects/heist.html">
+      <img src="images/projects/heist.jpg" alt="Concept art of the four heist characters" />
+      <h3>4 of a kind: heist</h3>
+      <p>A co-op heist game I'm making for my friends.</p>
+      <p class="tags">Unity · game art · in progress</p>
+    </a> -->
+  </div>
+</section>
+
+<footer id="contact">
+  <h1>contact</h1>
+  <div class="footer-links">
+    <a href="mailto:cbli@usc.edu">email</a>
+    <span>*</span>
+    <a href="https://github.com/Claire-25">github</a>
+    <span>*</span>
+    <a href="https://www.linkedin.com/in/claire-li-a2971b379">linkedin</a>
+  </div>
+</footer>
+
   </body>
 </html>
