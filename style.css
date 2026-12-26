@@ -154,7 +154,9 @@ nav .home img { display: block; }
 .hobbies li.has-pop:focus {
   text-decoration: underline;
   text-underline-offset: 6px;
+  z-index: 30;
 }
+
 
 .hobbies li.has-pop {
   z-index: 20;                 /* keeps the word above the blur */
@@ -196,7 +198,7 @@ nav .home img { display: block; }
   opacity: 0;
   transform: translate(-50%, -50%) rotate(var(--r)) scale(0.9);
   transition: opacity .3s, transform .3s;
-  transition-delay: var(--d);
+  
 }
 
 /* where each photo lands: position, tilt, and a small delay so they drop in one by one */
