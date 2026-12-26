@@ -7,8 +7,10 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;1,9..144,400&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="style.css?=v2" />
+    <link rel="stylesheet" href="style.css?=v3" />
   </head>
+  
+
   <body class="about">
     <nav>
   <a href="index.html" class="home">claire li</a>
@@ -92,6 +94,29 @@
     </ul>
   </section>
 </main>
+
+  <script>
+  const hobbies = document.querySelectorAll('.has-pop');
+
+  // mouse: open on hover, close on leave
+  hobbies.forEach(h => {
+    h.addEventListener('pointerenter', e => {
+      if (e.pointerType === 'mouse') h.classList.add('open');
+    });
+    h.addEventListener('pointerleave', e => {
+      if (e.pointerType === 'mouse') h.classList.remove('open');
+    });
+  });
+
+  // phone: tap to open, tap anywhere to close
+  document.addEventListener('pointerup', e => {
+    if (e.pointerType === 'mouse') return;
+    const tapped = e.target.closest('.has-pop');
+    hobbies.forEach(h => {
+      h.classList.toggle('open', h === tapped && !h.classList.contains('open'));
+    });
+  });
+</script>
 
   </body>
 </html>
