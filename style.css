@@ -175,8 +175,6 @@ nav .home img { display: block; }
   position: fixed;
   inset: 0;
   background: transparent;
-  backdrop-filter: blur(1px);
-  -webkit-backdrop-filter: blur(1px);   /* needed for Safari */
   opacity: 0;
   pointer-events: none;
   transition: opacity .25s;
