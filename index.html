@@ -15,7 +15,7 @@
       <div class="links">
       <a href="index.html#projects">projects</a>
       <!-- <a href="sketchbook.html">sketchbook</a> -->
-      <a href="about.html">about me</a>
+      <a href="index.html#about">about me</a>
       <a href="resume.pdf">resume</a>
       <a href="#contact">contact</a>
       </div>
@@ -68,6 +68,100 @@
       <p class="tags">Unity · game art · in progress</p>
     </a> -->
   </div>
+</section>
+
+
+  <section id="about" class="about">
+   
+  <h2>about me</h2>
+  <p class="intro">
+    I'm a sophomore at USC from <strong>St. Louis, Missouri</strong>. I like building hardware you can play with and getting more people creating.
+  </p>
+
+  <!-- maybe joyce ivy foundation and also past internship work with made makerspace -->
+  
+  <section class="involvements">
+    <div class="col">
+      <h2>now</h2>
+      <ul class="rows">
+		<!-- maybe add docker and kubernetes to the scope section -->
+<li><span class="org"><a href="https://www.scopeusc.com/" target="_blank" rel="noopener">Scope</a></span><span class="role">Curriculum Member</span></li>        <li><span class="org"><a href="https://openalphausc.weebly.com/" target="_blank" rel="noopener">Open Alpha</a></span><span class="role">Game Artist</span></li>
+<li><span class="org"><a href="https://athenahacks.com/" target="_blank" rel="noopener">AthenaHacks</a></span><span class="role">Logistics Coordinator</span></li>        <li><span class="org">TAC 116</span><span class="role">Learning Assistant</span></li>
+		<li><span class="org"><a href="https://joyceivyfoundation.org/" target="_blank" rel="noopener">The Joyce Ivy Foundation</a></span><span class="role">Fellow</span></li>
+      </ul>
+    </div>
+
+    <div class="col">
+      <h2>before</h2>
+      <ul class="rows">
+        <li><span class="org"><a href="https://creative-labs-sc.webflow.io/" target="_blank" rel="noopener">Creative Labs</a></span><span class="role">Tech Intern</span></li>
+        <li><span class="org">McCarthy Cup Board</span><span class="role">Outreach Coordinator</span></li>
+<li><span class="org"><a href="https://www.usctechie.org/" target="_blank" rel="noopener">techie</a></span><span class="role">Project Analyst</span></li>		<li><span class="org"><a href="https://www.madestl.com/" target="_blank" rel="noopener">MADE Makerspace</a></span><span class="role">Summer Intern</span></li>
+<li><span class="org"><a href="https://aierteam.com/" target="_blank" rel="noopener">AierTeam</a></span><span class="role">Business Operations &amp; AI Research Intern</span></li>
+
+      </ul>
+    </div>
+  </section>
+
+  <section class="hobbies">
+    <h2 class="plus" aria-label="hobbies">+</h2>
+    <ul>
+      <li class="has-pop" tabindex="0">plane watching
+  <div class="scatter">
+	<img src="images/plane-watching/heart-over-ocean.jpg" alt="Smoke heart over the ocean" />
+    <img src="images/plane-watching/in-n-out.jpg" alt="Plane flying over In N Out" />
+	<img src="images/plane-watching/blue-angels.jpg" alt="Blue Angel Number 6" />
+    <img src="images/plane-watching/snowbirds.jpg" alt="Climbing into a Snowbirds cockpit" />
+  </div>
+</li>
+      <li class="has-pop" tabindex="0">kung fu
+  <div class="scatter pair">
+    <img src="images/kungfu/catstance.jpg" alt="Me in cat stance" />
+    <img src="images/kungfu/straightsword.jpg" alt="Me performing straight sword" />
+  </div>
+</li>
+     <li class="has-pop" tabindex="0">baking
+  <div class="scatter">
+    <img src="images/baking/pretzel.jpg" alt="Heart-shaped pretzels" />
+    <img src="images/baking/tart.jpg" alt="Orange tart" />
+    <img src="images/baking/brownie.jpg" alt="Brownie with whipped cream" />
+    <img src="images/baking/pie.jpg" alt="Pie fresh out of the oven" />
+  </div>
+</li>
+     <li class="has-pop" tabindex="0">drawing and crafts
+  <div class="scatter">
+	<img src="images/arts/origami.jpg" alt="Origami flowers for a friend" />
+    <img src="images/arts/jithub.jpg" alt="Jithub Open Alpha shirt" />
+    <img src="images/arts/kf-shirt.jpg" alt="Kung fu 2027 shirt" />
+    <img src="images/arts/angel.jpg" alt="Fallen angel drawing" />
+  </div>
+</li>
+    </ul>
+  </section>
+
+  <script>
+  const hobbies = document.querySelectorAll('.has-pop');
+
+  // mouse: open on hover, close on leave
+  hobbies.forEach(h => {
+    h.addEventListener('pointerenter', e => {
+      if (e.pointerType === 'mouse') h.classList.add('open');
+    });
+    h.addEventListener('pointerleave', e => {
+      if (e.pointerType === 'mouse') h.classList.remove('open');
+    });
+  });
+
+  // phone: tap to open, tap anywhere to close
+  document.addEventListener('pointerup', e => {
+    if (e.pointerType === 'mouse') return;
+    const tapped = e.target.closest('.has-pop');
+    hobbies.forEach(h => {
+      h.classList.toggle('open', h === tapped && !h.classList.contains('open'));
+    });
+  });
+</script>
+
 </section>
 
 <footer id="contact">
