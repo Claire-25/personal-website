@@ -51,6 +51,8 @@ nav .home {
   font-style: italic;
   font-size: 1.2rem;
 }
+
+
 nav .home img { display: block; }
 .hero {
   display: flex;
